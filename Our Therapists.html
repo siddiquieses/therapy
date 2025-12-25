@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Therapists | Clarity Well Therapy Clinic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2a6e5f;
+            --primary-light: #3d9b85;
+            --secondary: #d4a574;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(42, 110, 95, 0.9), rgba(42, 110, 95, 0.9)), url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+        
+        .breadcrumb a:hover {
+            opacity: 1;
+        }
+        
+        .breadcrumb span {
+            margin: 0 10px;
+            opacity: 0.8;
+        }
+        
+        /* Introduction Section */
+        .introduction {
+            padding: 100px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .intro-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .intro-text {
+            flex: 1;
+        }
+        
+        .intro-text h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .intro-text p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .intro-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .intro-image {
+            flex: 1;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .intro-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        /* Therapists Section */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .therapists-filter {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-btn {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        .therapists-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .therapist-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .therapist-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .therapist-img-container {
+            position: relative;
+            height: 280px;
+            overflow: hidden;
+        }
+        
+        .therapist-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .therapist-card:hover .therapist-img {
+            transform: scale(1.05);
+        }
+        
+        .therapist-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .therapist-content {
+            padding: 25px;
+        }
+        
+        .therapist-name {
+            color: var(--dark);
+            margin-bottom: 5px;
+            font-size: 1.5rem;
+        }
+        
+        .therapist-title {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+        
+        .therapist-bio {
+            color: var(--gray);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .therapist-specialties {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .specialty-tag {
+            background-color: rgba(42, 110, 95, 0.1);
+            color: var(--primary);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+        }
+        
+        .therapist-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .therapist-experience {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            text-align: center;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+        
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* Team Values Section */
+        .team-values {
+            background-color: #f8f9fa;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .value-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .value-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .value-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(42, 110, 95, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+        
+        .value-card h4 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .value-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+        }
+        
+        /* Booking Section */
+        .booking-section {
+            background-color: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .booking-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .booking-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        
+        .btn-light {
+            background-color: white;
+            color: var(--primary);
+            border-color: white;
+        }
+        
+        .btn-light:hover {
+            background-color: transparent;
+            color: white;
+        }
+        
+        /* Quick Links */
+        .quick-links {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        
+        .quick-links-col h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .quick-links-col ul {
+            list-style: none;
+        }
+        
+        .quick-links-col li {
+            margin-bottom: 12px;
+        }
+        
+        .quick-links-col a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .quick-links-col a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Modal for Therapist Details */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--primary);
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .modal-therapist-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+        
+        .modal-body {
+            padding: 30px;
+        }
+        
+        .modal-header {
+            margin-bottom: 20px;
+        }
+        
+        .modal-header h3 {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .modal-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .modal-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-item h5 {
+            color: var(--dark);
+            margin-bottom: 5px;
+            font-size: 1rem;
+        }
+        
+        .detail-item p {
+            color: var(--gray);
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .intro-content {
+                flex-direction: column;
+            }
+            
+            .intro-image {
+                order: -1;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+            
+            .therapists-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                background-color: white;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+                padding: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .page-header {
+                padding: 130px 0 60px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .intro-text h2 {
+                font-size: 2rem;
+            }
+            
+            .intro-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .booking-content h3 {
+                font-size: 1.8rem;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .therapists-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .therapist-img-container {
+                height: 250px;
+            }
+            
+            .values-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 20px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <div class="logo-text">Clarity Well<span>Therapy</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Services.html">Services</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="Our Therapists.html" class="active">Our Therapists</a></li>
+                <li><a href="Testimonials.html">Testimonials</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html">Book Now</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Meet Our Expert Therapists</h1>
+            <p>Our team of certified, experienced therapists is dedicated to helping you achieve optimal health, relieve stress, and find balance through personalized therapeutic approaches.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="Our Therapists.html">Our Therapists</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="introduction">
+        <div class="container">
+            <div class="intro-content">
+                <div class="intro-text">
+                    <h2>Expert Care From Certified Professionals</h2>
+                    <p>At Clarity Therapy Clinic, we believe that the quality of care begins with the quality of our therapists. Each member of our team is carefully selected for their expertise, compassion, and commitment to holistic wellness.</p>
+                    <p>Our therapists hold advanced certifications in various therapeutic modalities and undergo continuous training to stay updated with the latest techniques and research in the field of therapeutic care.</p>
+                    
+                    <div class="intro-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">5000+</span>
+                            <span class="stat-label">Clients Helped</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number">25+</span>
+                            <span class="stat-label">Certifications</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="intro-image">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" alt="Therapy Team">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Therapists Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Expert Team</h2>
+                <p>Meet our dedicated team of therapists, each specializing in different areas of therapeutic care to provide you with personalized treatment.</p>
+            </div>
+            
+            <div class="therapists-filter">
+                <button class="filter-btn active" data-filter="all">All Therapists</button>
+                <button class="filter-btn" data-filter="massage">Massage Therapists</button>
+                <button class="filter-btn" data-filter="pain">Pain Specialists</button>
+                <button class="filter-btn" data-filter="sports">Sports Therapists</button>
+                <button class="filter-btn" data-filter="wellness">Wellness Experts</button>
+            </div>
+            
+            <div class="therapists-grid">
+                <!-- Therapist 1 -->
+                <div class="therapist-card" data-category="massage,wellness">
+                    <div class="therapist-img-container">
+                        <img src="Pictures/Dr. Sarah Johnson.avif" alt="Dr. Sarah Johnson" class="therapist-img">
+                        <div class="therapist-badge">Lead Therapist</div>
+                    </div>
+                    <div class="therapist-content">
+                        <h3 class="therapist-name">Dr. Sarah Johnson</h3>
+                        <p class="therapist-title">PhD in Physical Therapy, Licensed Massage Therapist</p>
+                        <p class="therapist-bio">With over 12 years of experience, Dr. Johnson specializes in deep tissue massage and myofascial release techniques for chronic pain management.</p>
+                        
+                        <div class="therapist-specialties">
+                            <span class="specialty-tag">Deep Tissue</span>
+                            <span class="specialty-tag">Myofascial Release</span>
+                            <span class="specialty-tag">Chronic Pain</span>
+                            <span class="specialty-tag">Stress Relief</span>
+                        </div>
+                        
+                        <div class="therapist-meta">
+                            <div class="therapist-experience">12+ years experience</div>
+                            <button class="btn btn-small view-profile" data-therapist="sarah">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Therapist 2 -->
+                <div class="therapist-card" data-category="pain,sports">
+                    <div class="therapist-img-container">
+                        <img src="Pictures/Michael Chen.jpg" alt="Michael Chen" class="therapist-img">
+                    </div>
+                    <div class="therapist-content">
+                        <h3 class="therapist-name">Michael Chen</h3>
+                        <p class="therapist-title">Sports Therapy Specialist, Certified Athletic Trainer</p>
+                        <p class="therapist-bio">Michael combines sports medicine with therapeutic techniques to help athletes recover from injuries and enhance performance.</p>
+                        
+                        <div class="therapist-specialties">
+                            <span class="specialty-tag">Sports Therapy</span>
+                            <span class="specialty-tag">Injury Rehab</span>
+                            <span class="specialty-tag">Performance</span>
+                            <span class="specialty-tag">Kinesiology</span>
+                        </div>
+                        
+                        <div class="therapist-meta">
+                            <div class="therapist-experience">8+ years experience</div>
+                            <button class="btn btn-small view-profile" data-therapist="michael">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Therapist 3 -->
+                <div class="therapist-card" data-category="massage,wellness">
+                    <div class="therapist-img-container">
+                        <img src="Pictures/Elena Rodriguez.avif" alt="Elena Rodriguez" class="therapist-img">
+                        <div class="therapist-badge">Aromatherapy Expert</div>
+                    </div>
+                    <div class="therapist-content">
+                        <h3 class="therapist-name">Elena Rodriguez</h3>
+                        <p class="therapist-title">Certified Aromatherapist, Holistic Wellness Practitioner</p>
+                        <p class="therapist-bio">Elena integrates aromatherapy with traditional massage techniques to create personalized wellness experiences for stress relief and relaxation.</p>
+                        
+                        <div class="therapist-specialties">
+                            <span class="specialty-tag">Aromatherapy</span>
+                            <span class="specialty-tag">Swedish Massage</span>
+                            <span class="specialty-tag">Holistic Wellness</span>
+                            <span class="specialty-tag">Relaxation</span>
+                        </div>
+                        
+                        <div class="therapist-meta">
+                            <div class="therapist-experience">10+ years experience</div>
+                            <button class="btn btn-small view-profile" data-therapist="elena">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Therapist 4 -->
+                <div class="therapist-card" data-category="pain">
+                    <div class="therapist-img-container">
+                        <img src="Pictures/Dr. James Wilson.jpg" alt="Dr. James Wilson" class="therapist-img">
+                        <div class="therapist-badge">Pain Management</div>
+                    </div>
+                    <div class="therapist-content">
+                        <h3 class="therapist-name">Dr. James Wilson</h3>
+                        <p class="therapist-title">Doctor of Physical Therapy, Pain Management Specialist</p>
+                        <p class="therapist-bio">Dr. Wilson focuses on evidence-based approaches to chronic pain management, combining manual therapy with therapeutic exercises.</p>
+                        
+                        <div class="therapist-specialties">
+                            <span class="specialty-tag">Pain Management</span>
+                            <span class="specialty-tag">Manual Therapy</span>
+                            <span class="specialty-tag">Physical Therapy</span>
+                            <span class="specialty-tag">Rehabilitation</span>
+                        </div>
+                        
+                        <div class="therapist-meta">
+                            <div class="therapist-experience">15+ years experience</div>
+                            <button class="btn btn-small view-profile" data-therapist="james">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Therapist 5 -->
+                <div class="therapist-card" data-category="sports,massage">
+                    <div class="therapist-img-container">
+                        <img src="Pictures/Lisa Park.webp" alt="Lisa Park" class="therapist-img">
+                    </div>
+                    <div class="therapist-content">
+                        <h3 class="therapist-name">Lisa Park</h3>
+                        <p class="therapist-title">Certified Massage Therapist, Trigger Point Specialist</p>
+                        <p class="therapist-bio">Lisa specializes in trigger point therapy and neuromuscular techniques to relieve muscle tension and restore mobility.</p>
+                        
+                        <div class="therapist-specialties">
+                            <span class="specialty-tag">Trigger Point</span>
+                            <span class="specialty-tag">Neuromuscular</span>
+                            <span class="specialty-tag">Muscle Tension</span>
+                            <span class="specialty-tag">Mobility</span>
+                        </div>
+                        
+                        <div class="therapist-meta">
+                            <div class="therapist-experience">7+ years experience</div>
+                            <button class="btn btn-small view-profile" data-therapist="lisa">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Therapist 6 -->
+                <div class="therapist-card" data-category="wellness">
+                    <div class="therapist-img-container">
+                        <img src="Pictures/David Miller.jpg" alt="David Miller" class="therapist-img">
+                        <div class="therapist-badge">Hot Stone Expert</div>
+                    </div>
+                    <div class="therapist-content">
+                        <h3 class="therapist-name">David Miller</h3>
+                        <p class="therapist-title">Certified Hot Stone Therapist, Reflexology Practitioner</p>
+                        <p class="therapist-bio">David combines hot stone therapy with reflexology techniques to promote deep relaxation, improve circulation, and relieve tension.</p>
+                        
+                        <div class="therapist-specialties">
+                            <span class="specialty-tag">Hot Stone Therapy</span>
+                            <span class="specialty-tag">Reflexology</span>
+                            <span class="specialty-tag">Relaxation</span>
+                            <span class="specialty-tag">Circulation</span>
+                        </div>
+                        
+                        <div class="therapist-meta">
+                            <div class="therapist-experience">9+ years experience</div>
+                            <button class="btn btn-small view-profile" data-therapist="david">View Profile</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Values Section -->
+    <section class="section team-values">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Therapeutic Approach</h2>
+                <p>Our team follows a set of core values that guide every therapy session and client interaction.</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-hands"></i>
+                    </div>
+                    <h4>Personalized Care</h4>
+                    <p>We believe every client is unique. Our therapists create customized treatment plans based on individual needs, goals, and health conditions.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4>Compassionate Approach</h4>
+                    <p>Our therapists provide care with empathy and understanding, creating a safe, comfortable environment for healing and relaxation.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h4>Continuous Education</h4>
+                    <p>We stay current with the latest therapeutic techniques and research through ongoing training and professional development.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4>Collaborative Healing</h4>
+                    <p>We work collaboratively with clients, involving them in their healing process and providing education for long-term wellness.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="booking-section">
+        <div class="container booking-content">
+            <h3>Ready to Experience Expert Care?</h3>
+            <p>Book a session with one of our expert therapists today and take the first step toward better health, reduced pain, and enhanced wellbeing.</p>
+            <a href="booking.html" class="btn btn-light">Book Your Appointment</a>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <div class="quick-links-grid">
+                <div class="quick-links-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="therapists.html">Our Therapists</a></li>
+                    </ul>
+                </div>
+                
+                <div class="quick-links-col">
+                    <h3>Therapist Specialties</h3>
+                    <ul>
+                        <li><a href="#massage">Massage Therapy</a></li>
+                        <li><a href="#pain">Pain Management</a></li>
+                        <li><a href="#sports">Sports Therapy</a></li>
+                        <li><a href="#wellness">Wellness Therapy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="quick-links-col">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="education.html">Educational Resources</a></li>
+                        <li><a href="blog.html">Wellness Blog</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="quick-links-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="https://maps.google.com" target="_blank"><i class="fas fa-map-marker-alt"></i> 123 Wellness Street, City</a></li>
+                        <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> (123) 456-7890</a></li>
+                        <li><a href="mailto:info@claritywelltherapy.com"><i class="fas fa-envelope"></i> info@clarity.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 9am-7pm</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="logo-text">Clarity Well<span>Therapy</span></div>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Clarity Well Therapy Clinic. All rights reserved. | Designed for stress relief, relaxation, and wellness</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Therapist Detail Modals -->
+    <!-- Sarah Johnson Modal -->
+    <div class="modal" id="sarahModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Dr. Sarah Johnson" class="modal-therapist-img">
+            <div class="modal-body">
+                <div class="modal-header">
+                    <h3>Dr. Sarah Johnson</h3>
+                    <p>PhD in Physical Therapy, Licensed Massage Therapist</p>
+                </div>
+                
+                <div class="modal-details">
+                    <div class="detail-item">
+                        <h5>Experience</h5>
+                        <p>12+ years</p>
+                    </div>
+                    <div class="detail-item">
+                        <h5>Specialties</h5>
+                        <p>Deep Tissue, Myofascial Release, Chronic Pain</p>
+                    </div>
+                    <div class="detail-item">
+                        <h5>Education</h5>
+                        <p>PhD Physical Therapy, LMT Certification</p>
+                    </div>
+                    <div class="detail-item">
+                        <h5>Languages</h5>
+                        <p>English, Spanish</p>
+                    </div>
+                </div>
+                
+                <h4>About Sarah</h4>
+                <p>Dr. Sarah Johnson brings over 12 years of clinical experience to clarity Well Therapy Clinic. She completed her PhD in Physical Therapy at Stanford University and holds advanced certifications in myofascial release and pain management techniques.</p>
+                
+                <p>Sarah specializes in treating clients with chronic pain conditions, particularly those resulting from injuries, repetitive stress, or postural imbalances. Her approach combines evidence-based manual therapy with client education to promote long-term healing.</p>
+                
+                <h4>Certifications</h4>
+                <ul>
+                    <li>Licensed Massage Therapist (LMT)</li>
+                    <li>Certified Myofascial Release Therapist</li>
+                    <li>Advanced Pain Management Specialist</li>
+                    <li>Certified Medical Massage Practitioner</li>
+                </ul>
+                
+                <a href="booking.html" class="btn">Book with Sarah</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Michael Chen Modal -->
+    <div class="modal" id="michaelModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Michael Chen" class="modal-therapist-img">
+            <div class="modal-body">
+                <div class="modal-header">
+                    <h3>Michael Chen</h3>
+                    <p>Sports Therapy Specialist, Certified Athletic Trainer</p>
+                </div>
+                
+                <div class="modal-details">
+                    <div class="detail-item">
+                        <h5>Experience</h5>
+                        <p>8+ years</p>
+                    </div>
+                    <div class="detail-item">
+                        <h5>Specialties</h5>
+                        <p>Sports Therapy, Injury Rehabilitation, Performance</p>
+                    </div>
+                    <div class="detail-item">
+                        <h5>Education</h5>
+                        <p>MS Sports Medicine, Certified Athletic Trainer</p>
+                    </div>
+                    <div class="detail-item">
+                        <h5>Languages</h5>
+                        <p>English, Mandarin</p>
+                    </div>
+                </div>
+                
+                <h4>About Michael</h4>
+                <p>Michael Chen is a dedicated sports therapy specialist with extensive experience working with athletes of all levels. He holds a Master's degree in Sports Medicine and is a Certified Athletic Trainer.</p>
+                
+                <p>Michael's approach focuses on not only treating injuries but also on preventing them through proper biomechanics and conditioning. He has worked with collegiate athletes, marathon runners, and weekend warriors alike, helping them recover from injuries and enhance their performance.</p>
+                
+                <h4>Certifications</h4>
+                <ul>
+                    <li>Certified Athletic Trainer (ATC)</li>
+                    <li>Sports Massage Specialist</li>
+                    <li>Kinesiology Taping Practitioner</li>
+                    <li>Functional Movement Screen Certified</li>
+                </ul>
+                
+                <a href="booking.html" class="btn">Book with Michael</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Therapist Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const therapistCards = document.querySelectorAll('.therapist-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                // Filter therapists
+                therapistCards.forEach(card => {
+                    if (filterValue === 'all') {
+                        card.style.display = 'block';
+                    } else {
+                        const cardCategories = card.getAttribute('data-category');
+                        if (cardCategories.includes(filterValue)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Modal functionality
+        const viewProfileButtons = document.querySelectorAll('.view-profile');
+        const modals = document.querySelectorAll('.modal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        
+        // Open modal when view profile button is clicked
+        viewProfileButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const therapist = this.getAttribute('data-therapist');
+                const modal = document.getElementById(`${therapist}Modal`);
+                if (modal) {
+                    modal.style.display = 'block';
+                    document.body.style.overflow = 'hidden';
+                }
+            });
+        });
+        
+        // Close modal when close button is clicked
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const modal = this.closest('.modal');
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+        });
+        
+        // Close modal when clicking outside modal content
+        window.addEventListener('click', function(event) {
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('.quick-links-col a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Highlight active filter on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.therapist-card[data-category]');
+            const filterButtons = document.querySelectorAll('.filter-btn[data-filter]');
+            
+            let currentCategory = 'all';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(window.pageYOffset >= (sectionTop - 200)) {
+                    const categories = section.getAttribute('data-category');
+                    if(categories.includes('massage')) currentCategory = 'massage';
+                    if(categories.includes('pain')) currentCategory = 'pain';
+                    if(categories.includes('sports')) currentCategory = 'sports';
+                    if(categories.includes('wellness')) currentCategory = 'wellness';
+                }
+            });
+            
+            filterButtons.forEach(button => {
+                button.classList.remove('active');
+                if(button.getAttribute('data-filter') === currentCategory) {
+                    button.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

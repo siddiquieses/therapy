@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Testimonials | Clarity Well Therapy Clinic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2a6e5f;
+            --primary-light: #3d9b85;
+            --secondary: #d4a574;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('pictures/Emma\ Johnson.webp');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+        
+        .breadcrumb a:hover {
+            opacity: 1;
+        }
+        
+        .breadcrumb span {
+            margin: 0 10px;
+            opacity: 0.8;
+        }
+        
+        /* Testimonials Stats */
+        .testimonials-stats {
+            padding: 80px 0;
+            background-color: #f8f9fa;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 30px;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .stat-label {
+            color: var(--dark);
+            font-size: 1.1rem;
+        }
+        
+        /* Testimonials Filter */
+        .testimonials-filter {
+            background-color: white;
+            padding: 40px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .filter-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .filter-btn {
+            background-color: white;
+            border: 1px solid #ddd;
+            padding: 10px 25px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+        
+        /* Testimonials Section */
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .testimonial-video {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .testimonial-video img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .video-play-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .testimonial-content {
+            padding: 30px;
+            position: relative;
+        }
+        
+        .testimonial-quote {
+            position: absolute;
+            top: -15px;
+            left: 30px;
+            font-size: 3rem;
+            color: rgba(42, 110, 95, 0.1);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .author-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .author-info h4 {
+            color: var(--primary);
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .author-info p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .testimonial-rating {
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        /* Video Testimonials */
+        .video-testimonials {
+            background-color: #f8f9fa;
+        }
+        
+        .video-testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .video-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .video-thumbnail {
+            position: relative;
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .video-card-content {
+            padding: 20px;
+        }
+        
+        .video-card-content h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        /* Google Reviews */
+        .google-reviews {
+            padding: 80px 0;
+        }
+        
+        .reviews-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .google-review-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .reviewer-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+        
+        .reviewer-details h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .review-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .google-logo {
+            color: #4285F4;
+            font-size: 1.5rem;
+        }
+        
+        .review-text {
+            color: var(--dark);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        /* Submit Testimonial */
+        .submit-testimonial {
+            background-color: var(--primary);
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .submit-content h3 {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .submit-content p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: white;
+            color: var(--primary);
+            padding: 14px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid white;
+            text-align: center;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: white;
+        }
+        
+        /* Quick Links */
+        .quick-links {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        
+        .quick-links-col h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .quick-links-col ul {
+            list-style: none;
+        }
+        
+        .quick-links-col li {
+            margin-bottom: 12px;
+        }
+        
+        .quick-links-col a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .quick-links-col a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Modal for Video */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            position: relative;
+            width: 90%;
+            max-width: 800px;
+            margin: 50px auto;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: white;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .modal-video {
+            width: 100%;
+            height: 450px;
+            background-color: #000;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                background-color: white;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+                padding: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .page-header {
+                padding: 130px 0 60px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .submit-content h3 {
+                font-size: 1.8rem;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .video-testimonials-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .testimonial-content {
+                padding: 20px;
+            }
+            
+            .review-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 20px auto;
+            }
+            
+            .modal-video {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <div class="logo-text">Clarity Well<span>Therapy</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Services.html">Services</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="Our Therapists.html">Our Therapists</a></li>
+                <li><a href="Testimonials.html" class="active">Testimonials</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html">Book Now</a></li> 
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Client Testimonials & Reviews</h1>
+            <p>Discover what our clients have to say about their experiences at Clarity Well Therapy Clinic. Real stories from real people who found relief, relaxation, and renewed wellbeing.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="Testimonials.html">Testimonials</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Stats -->
+    <section class="testimonials-stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number">4.9</span>
+                    <span class="stat-label">Average Rating</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">500+</span>
+                    <span class="stat-label">5-Star Reviews</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">98%</span>
+                    <span class="stat-label">Client Satisfaction</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">2000+</span>
+                    <span class="stat-label">Clients Helped</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Filter -->
+    <section class="testimonials-filter">
+        <div class="container filter-container">
+            <button class="filter-btn active" data-filter="all">All Testimonials</button>
+            <button class="filter-btn" data-filter="pain">Pain Relief</button>
+            <button class="filter-btn" data-filter="stress">Stress Relief</button>
+            <button class="filter-btn" data-filter="sports">Sports Therapy</button>
+            <button class="filter-btn" data-filter="chronic">Chronic Conditions</button>
+            <button class="filter-btn" data-filter="wellness">General Wellness</button>
+        </div>
+    </section>
+
+    <!-- Text Testimonials Section -->
+    <section class="section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Client Success Stories</h2>
+                <p>Read about the transformative experiences of our clients who have found relief and improved their quality of life through our therapeutic services.</p>
+            </div>
+            
+            <div class="testimonials-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card" data-category="pain,chronic">
+                    <div class="testimonial-content">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"After suffering from chronic back pain for 5 years, I had almost given up hope. Just 6 sessions with Sarah at clarity Well Therapy reduced my pain by 80%. I can now play with my grandchildren without constant discomfort."</p>
+                        
+                        <div class="testimonial-author">
+                            <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Margaret Thompson" class="author-avatar">
+                            <div class="author-info">
+                                <h4>Margaret Thompson</h4>
+                                <p>Chronic Back Pain Relief</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card" data-category="stress,wellness">
+                    <div class="testimonial-content">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"As a CEO, stress was taking a toll on my health and relationships. The combination of massage therapy and aromatherapy at Clarity Well Clinic has transformed my ability to manage stress. I sleep better and feel more balanced than ever before."</p>
+                        
+                        <div class="testimonial-author">
+                            <img src="Pictures/Robert Chen.jpg" alt="Robert Chen" class="author-avatar">
+                            <div class="author-info">
+                                <h4>Robert Chen</h4>
+                                <p>Stress Management</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card" data-category="sports">
+                    <div class="testimonial-content">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"I'm a competitive marathon runner, and after a hamstring injury, I thought my season was over. Michael's sports therapy expertise got me back on track in half the expected time. His knowledge of athletic recovery is exceptional."</p>
+                        
+                        <div class="testimonial-author">
+                            <img src="Pictures/Jessica Williams.jpg" alt="Jessica Williams" class="author-avatar">
+                            <div class="author-info">
+                                <h4>Jessica Williams</h4>
+                                <p>Marathon Runner, Injury Recovery</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 4 -->
+                <div class="testimonial-card" data-category="chronic,pain">
+                    <div class="testimonial-content">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"Living with fibromyalgia for a decade left me in constant pain. Traditional treatments provided little relief. The specialized pain management techniques at Clarity Well Therapy have given me my life back. I can now enjoy activities I thought were lost forever."</p>
+                        
+                        <div class="testimonial-author">
+                            <img src="Pictures/Susan Miller.avif" alt="Susan Miller" class="author-avatar">
+                            <div class="author-info">
+                                <h4>Susan Miller</h4>
+                                <p>Fibromyalgia Management</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 5 -->
+                <div class="testimonial-card" data-category="wellness,stress">
+                    <div class="testimonial-content">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="testimonial-text">"The hot stone therapy combined with aromatherapy is pure bliss. After just one session, I felt like I had returned from a week-long vacation. The therapists listen carefully and tailor each session to exactly what you need."</p>
+                        
+                        <div class="testimonial-author">
+                            <img src="Pictures/David Wilson.jpg" alt="David Wilson" class="author-avatar">
+                            <div class="author-info">
+                                <h4>David Wilson</h4>
+                                <p>Wellness & Relaxation</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Testimonial 6 -->
+                <div class="testimonial-card" data-category="sports,pain">
+                    <div class="testimonial-content">
+                        <div class="testimonial-quote">"</div>
+                        <div class="testimonial-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                        <p class="testimonial-text">"As a construction worker, my body takes a beating daily. The deep tissue massage and trigger point therapy have kept me working pain-free. The therapists understand the physical demands of my job and address exactly where I need relief."</p>
+                        
+                        <div class="testimonial-author">
+                            <img src="Pictures/James Rodriguez.jpg" alt="James Rodriguez" class="author-avatar">
+                            <div class="author-info">
+                                <h4>James Rodriguez</h4>
+                                <p>Physical Laborer, Pain Management</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Video Testimonials Section -->
+    <section class="section video-testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Video Testimonials</h2>
+                <p>Hear directly from our clients about their experiences and transformations through video testimonials.</p>
+            </div>
+            
+            <div class="video-testimonials-container">
+                <!-- Video 1 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="#" alt="Video Testimonial">
+                        <div class="video-play-btn" data-video="video4">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-card-content">
+                        <h4>Sarah's Chronic Pain Journey</h4>
+                        <p>How Sarah found relief from 8 years of chronic pain through targeted therapy.</p>
+                    </div>
+                </div>
+                
+                <!-- Video 2 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="#" alt="Video Testimonial">
+                        <div class="video-play-btn" data-video="video5">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-card-content">
+                        <h4>Mike's Sports Injury Recovery</h4>
+                        <p>Athlete shares his recovery journey from a serious knee injury.</p>
+                    </div>
+                </div>
+                
+                <!-- Video 3 -->
+                <div class="video-card">
+                    <div class="video-thumbnail">
+                        <img src="#" alt="Video Testimonial">
+                        <div class="video-play-btn" data-video="video6">
+                            <i class="fas fa-play"></i>
+                        </div>
+                    </div>
+                    <div class="video-card-content">
+                        <h4>Stress Management Success</h4>
+                        <p>How therapy helped manage work-related stress and anxiety.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Google Reviews Section -->
+    <section class="section google-reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2>Google Reviews</h2>
+                <p>See what clients are saying about us on Google. These are real, verified reviews from our satisfied clients.</p>
+            </div>
+            
+            <div class="reviews-container">
+                <!-- Review 1 -->
+                <div class="google-review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <img src="Pictures/Emma Johnson.webp" alt="Emma Johnson" class="reviewer-avatar">
+                            <div class="reviewer-details">
+                                <h4>Emma Johnson</h4>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="google-logo">
+                            <i class="fab fa-google"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="review-text">"Absolutely life-changing experience! I came in with severe migraines and neck tension from working at a computer all day. After just 4 sessions, my migraines have reduced significantly. The staff is incredibly knowledgeable and caring."</p>
+                    
+                    <div class="review-date">Posted 2 weeks ago</div>
+                </div>
+                
+                <!-- Review 2 -->
+                <div class="google-review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <img src="Pictures/Marcus Lee.jpg" alt="Marcus Lee" class="reviewer-avatar">
+                            <div class="reviewer-details">
+                                <h4>Marcus Lee</h4>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="google-logo">
+                            <i class="fab fa-google"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="review-text">"As someone who's tried multiple physical therapists for my lower back pain, Clarity Well Therapy stands out. They don't just treat symptoms; they identify the root cause. My therapist taught me exercises I can do at home, and now I'm virtually pain-free."</p>
+                    
+                    <div class="review-date">Posted 1 month ago</div>
+                </div>
+                
+                <!-- Review 3 -->
+                <div class="google-review-card">
+                    <div class="review-header">
+                        <div class="reviewer-info">
+                            <img src="Pictures/Olivia Martinez.jpg" alt="Olivia Martinez" class="reviewer-avatar">
+                            <div class="reviewer-details">
+                                <h4>Olivia Martinez</h4>
+                                <div class="testimonial-rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="google-logo">
+                            <i class="fab fa-google"></i>
+                        </div>
+                    </div>
+                    
+                    <p class="review-text">"The prenatal massage was exactly what I needed during my third trimester. The therapist was specially trained and knew exactly how to position me comfortably. I left feeling relaxed and rejuvenated. Highly recommend for expectant mothers!"</p>
+                    
+                    <div class="review-date">Posted 3 weeks ago</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Submit Testimonial -->
+    <section class="submit-testimonial">
+        <div class="container submit-content">
+            <h3>Share Your Experience</h3>
+            <p>Have you experienced positive results from our therapy services? We'd love to hear your story! Share your testimonial and help others discover the benefits of therapeutic care.</p>
+            <a href="submit-testimonial.html" class="btn">Submit Your Testimonial</a>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <div class="quick-links-grid">
+                <div class="quick-links-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="therapists.html">Our Therapists</a></li>
+                    </ul>
+                </div>
+                
+                <div class="quick-links-col">
+                    <h3>Testimonial Categories</h3>
+                    <ul>
+                        <li><a href="#pain">Pain Relief Stories</a></li>
+                        <li><a href="#stress">Stress Management</a></li>
+                        <li><a href="#sports">Sports Recovery</a></li>
+                        <li><a href="#chronic">Chronic Conditions</a></li>
+                    </ul>
+                </div>
+                
+                <div class="quick-links-col">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="blog.html">Wellness Blog</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="research.html">Research & Studies</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="quick-links-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="https://maps.google.com" target="_blank"><i class="fas fa-map-marker-alt"></i> 123 Wellness Street, City</a></li>
+                        <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> (123) 456-7890</a></li>
+                        <li><a href="mailto:info@claritywelltherapy.com"><i class="fas fa-envelope"></i> info@claritywelltherapy.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 9am-7pm</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="logo-text">Clarity Well<span>Therapy</span></div>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Clarity Well Therapy Clinic. All rights reserved. | Designed for stress relief, relaxation, and wellness</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Video Modal -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="close-modal">&times;</button>
+            <div class="modal-video" id="videoPlayer">
+                <!-- Video would be embedded here -->
+                <div style="display: flex; align-items: center; justify-content: center; height: 100%; color: white; background-color: #333;">
+                    <div style="text-align: center;">
+                        <i class="fas fa-play-circle" style="font-size: 4rem; margin-bottom: 20px;"></i>
+                        <h3>Client Testimonial Video</h3>
+                        <p>In a real implementation, this would embed a video player</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Testimonials Filtering
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const testimonialCards = document.querySelectorAll('.testimonial-card');
+        
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                button.classList.add('active');
+                
+                const filterValue = button.getAttribute('data-filter');
+                
+                // Filter testimonials
+                testimonialCards.forEach(card => {
+                    if (filterValue === 'all') {
+                        card.style.display = 'block';
+                    } else {
+                        const cardCategories = card.getAttribute('data-category');
+                        if (cardCategories.includes(filterValue)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    }
+                });
+            });
+        });
+        
+        // Video Modal functionality
+        const videoPlayButtons = document.querySelectorAll('.video-play-btn');
+        const videoModal = document.getElementById('videoModal');
+        const closeModalButton = document.querySelector('.close-modal');
+        const videoPlayer = document.getElementById('videoPlayer');
+        
+        // Open modal when video play button is clicked
+        videoPlayButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const videoId = this.getAttribute('data-video');
+                // In a real implementation, you would load the appropriate video here
+                // For this example, we'll just show a placeholder
+                
+                videoModal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Close modal when close button is clicked
+        closeModalButton.addEventListener('click', function() {
+            videoModal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Close modal when clicking outside modal content
+        window.addEventListener('click', function(event) {
+            if (event.target === videoModal) {
+                videoModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('.quick-links-col a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Animate stats on scroll
+        const statNumbers = document.querySelectorAll('.stat-number');
+        
+        const animateStats = () => {
+            statNumbers.forEach(stat => {
+                const target = parseInt(stat.textContent);
+                const increment = target / 100;
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += increment;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    
+                    // Format number based on content
+                    if (stat.textContent.includes('.')) {
+                        stat.textContent = current.toFixed(1);
+                    } else {
+                        stat.textContent = Math.floor(current);
+                    }
+                }, 20);
+            });
+        };
+        
+        // Trigger animation when stats section is in view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStats();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        observer.observe(document.querySelector('.testimonials-stats'));
+        
+        // Highlight active filter on scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('.testimonial-card[data-category]');
+            const filterButtons = document.querySelectorAll('.filter-btn[data-filter]');
+            
+            let currentCategory = 'all';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if(window.pageYOffset >= (sectionTop - 300)) {
+                    const categories = section.getAttribute('data-category');
+                    if(categories.includes('pain')) currentCategory = 'pain';
+                    if(categories.includes('stress')) currentCategory = 'stress';
+                    if(categories.includes('sports')) currentCategory = 'sports';
+                    if(categories.includes('chronic')) currentCategory = 'chronic';
+                    if(categories.includes('wellness')) currentCategory = 'wellness';
+                }
+            });
+            
+            filterButtons.forEach(button => {
+                button.classList.remove('active');
+                if(button.getAttribute('data-filter') === currentCategory) {
+                    button.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Clarity Well Therapy Clinic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary: #2a6e5f;
+            --primary-light: #3d9b85;
+            --secondary: #d4a574;
+            --light: #f8f9fa;
+            --dark: #1a1a1a;
+            --gray: #6c757d;
+            --transition: all 0.3s ease;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+        
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .logo-text span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 16px;
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active {
+            color: var(--primary);
+        }
+        
+        .nav-links a.active:after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 2px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            left: 0;
+            bottom: -5px;
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--primary);
+            cursor: pointer;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+            margin-top: 70px;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            opacity: 0.9;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+        
+        .breadcrumb a:hover {
+            opacity: 1;
+        }
+        
+        .breadcrumb span {
+            margin: 0 10px;
+            opacity: 0.8;
+        }
+        
+        /* Services Section */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .services-category {
+            margin-bottom: 80px;
+        }
+        
+        .category-title {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            position: relative;
+        }
+        
+        .category-title h3 {
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .category-title:after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+        
+        .service-content {
+            padding: 25px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-content h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .service-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+        
+        .service-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+        }
+        
+        .service-price {
+            color: var(--secondary);
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        
+        .service-duration {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--primary);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: transparent;
+            color: var(--primary);
+        }
+        
+        .btn-small {
+            padding: 8px 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* Booking Section */
+        .booking-section {
+            background-color: #f8f9fa;
+            text-align: center;
+        }
+        
+        .booking-box {
+            background-color: white;
+            padding: 50px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .booking-box h3 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+        
+        .booking-box p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Quick Links */
+        .quick-links {
+            background-color: var(--primary);
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        
+        .quick-links-col h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+        
+        .quick-links-col ul {
+            list-style: none;
+        }
+        
+        .quick-links-col li {
+            margin-bottom: 12px;
+        }
+        
+        .quick-links-col a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .quick-links-col a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-icons a {
+            color: white;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+            
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                background-color: white;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 0;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                transform: translateY(-100%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            
+            .nav-links li {
+                width: 100%;
+                text-align: center;
+                padding: 15px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .page-header {
+                padding: 130px 0 60px;
+            }
+            
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .category-title h3 {
+                font-size: 1.8rem;
+            }
+            
+            .booking-box {
+                padding: 30px;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .page-header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .page-header p {
+                font-size: 1rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .service-img {
+                height: 200px;
+            }
+            
+            .service-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-spa"></i>
+                </div>
+                <div class="logo-text">Clarity Well<span>Therapy</span></div>
+            </a>
+            
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Services.html" class="active">Services</a></li>
+                <li><a href="Products.html">Products</a></li>
+                <li><a href="Our Therapists.html">Our Therapists</a></li>
+                <li><a href="Testimonials.html">Testimonials</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="booking.html">Book Now</a></li> 
+            </ul>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Our Therapeutic Services</h1>
+            <p>Discover our comprehensive range of therapeutic services designed to relieve stress, reduce pain, and promote overall wellness through expert techniques and personalized care.</p>
+            <div class="breadcrumb">
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="Services.html">Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Massage Therapy Services -->
+    <section class="section">
+        <div class="container">
+            <div class="services-category">
+                <div class="category-title">
+                    <h3>Massage Therapy</h3>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <img src="Pictures/Swedish Massage.webp" alt="Swedish Massage" class="service-img">
+                        <div class="service-content">
+                            <h4>Swedish Massage</h4>
+                            <p>A gentle, relaxing full-body massage that uses long strokes, kneading, and circular movements to relieve muscle tension and promote relaxation.</p>
+                            <div class="service-meta">
+                                <div class="service-price">$75 / session</div>
+                                <div class="service-duration">60 mins</div>
+                            </div>
+                            <a href="booking.html" class="btn btn-small">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <img src="Pictures/Deep Tissue Massage.webp" alt="Deep Tissue Massage" class="service-img">
+                        <div class="service-content">
+                            <h4>Deep Tissue Massage</h4>
+                            <p>Targets deeper layers of muscle and connective tissue to release chronic muscle tension and knots. Ideal for recovering from injuries.</p>
+                            <div class="service-meta">
+                                <div class="service-price">$90 / session</div>
+                                <div class="service-duration">60 mins</div>
+                            </div>
+                            <a href="booking.html" class="btn btn-small">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <img src="Pictures/Sports Massage.jpeg" alt="Sports Massage" class="service-img">
+                        <div class="service-content">
+                            <h4>Sports Massage</h4>
+                            <p>Designed for athletes to help prevent injuries, prepare the body for athletic activity, and maintain optimal physical condition.</p>
+                            <div class="service-meta">
+                                <div class="service-price">$85 / session</div>
+                                <div class="service-duration">60 mins</div>
+                            </div>
+                            <a href="booking.html" class="btn btn-small">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Pain Relief Services -->
+            <div class="services-category">
+                <div class="category-title">
+                    <h3>Pain Relief & Rehabilitation</h3>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <img src="Pictures/Chronic Pain Management.jpg" alt="Pain Management Therapy" class="service-img">
+                        <div class="service-content">
+                            <h4>Chronic Pain Management</h4>
+                            <p>Specialized techniques to alleviate chronic pain conditions including back pain, neck pain, and joint discomfort through targeted therapy.</p>
+                            <div class="service-meta">
+                                <div class="service-price">$95 / session</div>
+                                <div class="service-duration">75 mins</div>
+                            </div>
+                            <a href="booking.html" class="btn btn-small">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <img src="Pictures/Injury Rehabilitation.webp" alt="Injury Rehabilitation" class="service-img">
+                        <div class="service-content">
+                            <h4>Injury Rehabilitation</h4>
+                            <p>Comprehensive therapy to help recover from sports injuries, accidents, or surgeries, focusing on restoring mobility and function.</p>
+                            <div class="service-meta">
+                                <div class="service-price">$110 / session</div>
+                                <div class="service-duration">90 mins</div>
+                            </div>
+                            <a href="booking.html" class="btn btn-small">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <img src="Pictures/Trigger Point Therapy.jpg" alt="Trigger Point Therapy" class="service-img">
+                        <div class="service-content">
+                            <h4>Trigger Point Therapy</h4>
+                            <p>Focuses on relieving painful areas of muscle that form after injuries or overuse. Releases muscle knots and improves circulation.</p>
+                            <div class="service-meta">
+                                <div class="service-price">$80 / session</div>
+                                <div class="service-duration">60 mins</div>
+                            </div>
+                            <a href="booking.html" class="btn btn-small">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Wellness & Relaxation Services -->
+            <div class="services-category">
+                <div class="category-title">
+                    <h3>Wellness & Relaxation</h3>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <img src="Pictures/Aromatherapy.jpg" alt="Aromatherapy" class="service-img">
+                        <div class="service-content">
+                            <h4>Aromatherapy</h4>
+                            <p>Uses essential oils to enhance psychological and physical well-being. Combined with massage for a deeply relaxing experience.</p>
+                            <div class="service-meta">
+                                <div class="service-price">$85 / session</div>
+                                <div class="service-duration">60 mins</div>
+                            </div>
+                            <a href="booking.html" class="btn btn-small">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <img src="Pictures/Hot Stone Therapy.webp" alt="Hot Stone Therapy" class="service-img">
+                        <div class="service-content">
+                            <h4>Hot Stone Therapy</h4>
+                            <p>Smooth, heated stones are placed on specific points of the body to relax muscles, improve circulation, and relieve stress.</p>
+                            <div class="service-meta">
+                                <div class="service-price">$100 / session</div>
+                                <div class="service-duration">75 mins</div>
+                            </div>
+                            <a href="booking.html" class="btn btn-small">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <img src="Pictures/Reflexology.jpg" alt="Reflexology" class="service-img">
+                        <div class="service-content">
+                            <h4>Reflexology</h4>
+                            <p>Applies pressure to specific points on the feet, hands, and ears that correspond to different body organs and systems.</p>
+                            <div class="service-meta">
+                                <div class="service-price">$70 / session</div>
+                                <div class="service-duration">45 mins</div>
+                            </div>
+                            <a href="booking.html" class="btn btn-small">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Beauty & Specialized Services -->
+            <div class="services-category">
+                <div class="category-title">
+                    <h3>Specialized & Beauty Therapy</h3>
+                </div>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <img src="Pictures/Lymphatic Drainage.jpg" alt="Lymphatic Drainage" class="service-img">
+                        <div class="service-content">
+                            <h4>Lymphatic Drainage</h4>
+                            <p>Gentle massage technique that stimulates the lymphatic system to eliminate toxins and reduce swelling and inflammation.</p>
+                            <div class="service-meta">
+                                <div class="service-price">$90 / session</div>
+                                <div class="service-duration">60 mins</div>
+                            </div>
+                            <a href="booking.html" class="btn btn-small">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <img src="Pictures/Prenatal Massage.jpg" alt="Prenatal Massage" class="service-img">
+                        <div class="service-content">
+                            <h4>Prenatal Massage</h4>
+                            <p>Specially designed for expectant mothers to relieve pregnancy-related discomfort, reduce swelling, and promote relaxation.</p>
+                            <div class="service-meta">
+                                <div class="service-price">$85 / session</div>
+                                <div class="service-duration">60 mins</div>
+                            </div>
+                            <a href="booking.html" class="btn btn-small">Book Now</a>
+                        </div>
+                    </div>
+                    
+                    <div class="service-card">
+                        <img src="Pictures/Couples Massage.webp" alt="Couples Massage" class="service-img">
+                        <div class="service-content">
+                            <h4>Couples Massage</h4>
+                            <p>Enjoy side-by-side massage sessions in our private couple's room. Perfect for partners seeking relaxation together.</p>
+                            <div class="service-meta">
+                                <div class="service-price">$150 / session</div>
+                                <div class="service-duration">60 mins</div>
+                            </div>
+                            <a href="booking.html" class="btn btn-small">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="section booking-section">
+        <div class="container">
+            <div class="booking-box">
+                <h3>Ready to Experience Relief?</h3>
+                <p>Book your therapy session today and take the first step towards better health and wellness. Our therapists are ready to provide you with personalized care tailored to your specific needs.</p>
+                <a href="booking.html" class="btn">Book Your Appointment</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <section class="quick-links">
+        <div class="container">
+            <div class="quick-links-grid">
+                <div class="quick-links-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Our Services</a></li>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="therapists.html">Our Therapists</a></li>
+                    </ul>
+                </div>
+                
+                <div class="quick-links-col">
+                    <h3>More Info</h3>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                        <li><a href="education.html">Educational Resources</a></li>
+                        <li><a href="offers.html">Offers & Discounts</a></li>
+                    </ul>
+                </div>
+                
+                <div class="quick-links-col">
+                    <h3>Service Categories</h3>
+                    <ul>
+                        <li><a href="#massage">Massage Therapy</a></li>
+                        <li><a href="#pain">Pain Relief</a></li>
+                        <li><a href="#wellness">Wellness Therapy</a></li>
+                        <li><a href="#beauty">Beauty Therapy</a></li>
+                    </ul>
+                </div>
+                
+                <div class="quick-links-col">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><a href="https://maps.google.com" target="_blank"><i class="fas fa-map-marker-alt"></i> 123 Wellness Street, City</a></li>
+                        <li><a href="tel:+1234567890"><i class="fas fa-phone"></i> (123) 456-7890</a></li>
+                        <li><a href="mailto:info@claritywelltherapy.com"><i class="fas fa-envelope"></i> info@claritywelltherapy.com</a></li>
+                        <li><a href="#"><i class="fas fa-clock"></i> Mon-Sat: 9am-7pm</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="logo-text">Clarity Well<span>Therapy</span></div>
+                </div>
+                
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/"><i class="fab fa-instagram"></i></a>
+                    <a href="https://x.com/"><i class="fab fa-twitter"></i></a>
+                    <a href="https://www.youtube.com/"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Clarity Well Therapy Clinic. All rights reserved. | Designed for stress relief, relaxation, and wellness</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            mobileMenuBtn.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+        
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+        
+        // Smooth scrolling for anchor links within the page
+        document.querySelectorAll('.quick-links-col a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 100,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Highlight current service category on scroll
+        window.addEventListener('scroll', () => {
+            const categories = document.querySelectorAll('.services-category');
+            const quickLinks = document.querySelectorAll('.quick-links-col a[href^="#"]');
+            
+            let currentCategory = '';
+            categories.forEach(category => {
+                const categoryTop = category.offsetTop;
+                const categoryHeight = category.clientHeight;
+                if(window.pageYOffset >= (categoryTop - 150)) {
+                    const categoryId = category.querySelector('.category-title h3').textContent.toLowerCase().replace(' & ', '').replace(/ /g, '');
+                    currentCategory = '#' + categoryId;
+                }
+            });
+            
+            quickLinks.forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('href') === currentCategory) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
